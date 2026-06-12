@@ -75,32 +75,170 @@ public class App {
 
 
     private static void executarExercicio01() {
-   
+    Stack<Integer> pilha = new Stack<>();
+
+    pilha.push(10);
+    pilha.push(20);
+    pilha.push(30);
+    pilha.push(40);
+    pilha.push(50);
+
+    System.out.println("Pilha completa: " + pilha);
+
+    pilha.pop();
+
+    System.out.println("Pilha apos remover o topo: " + pilha);
+}
+
+
+private static void executarExercicio02() {
+    Stack<String> nomes = new Stack<>();
+
+    nomes.push("Ana");
+    nomes.push("Carlos");
+    nomes.push("Pedro");
+    nomes.push("Juliana");
+
+    System.out.println("Topo da pilha: " + nomes.peek());
+    System.out.println("Quantidade de elementos: " + nomes.size());
+}
+
+
+private static void executarExercicio03(Scanner scanner) {
+    Stack<Integer> pilha = new Stack<>();
+
+    for (int i = 1; i <= 10; i++) {
+        pilha.push(i);
     }
 
+    System.out.println("Removendo elementos:");
 
-    private static void executarExercicio02() {
-     
+    while (!pilha.isEmpty()) {
+        System.out.println(pilha.pop());
+    }
+}
+
+
+private static void executarExercicio04(Scanner scanner) {
+    Stack<Integer> pilha = new Stack<>();
+    int opcao;
+
+    do {
+        System.out.println("\n=== Menu Pilha ===");
+        System.out.println("1 - Empilhar");
+        System.out.println("2 - Desempilhar");
+        System.out.println("3 - Mostrar topo");
+        System.out.println("4 - Mostrar pilha");
+        System.out.println("5 - Sair");
+
+        opcao = lerInteiro(scanner, "Escolha uma opcao: ");
+
+        switch (opcao) {
+            case 1:
+                int valor = lerInteiro(scanner, "Digite um valor: ");
+                pilha.push(valor);
+                break;
+
+            case 2:
+                if (!pilha.isEmpty()) {
+                    System.out.println("Removido: " + pilha.pop());
+                } else {
+                    System.out.println("Pilha vazia.");
+                }
+                break;
+
+            case 3:
+                if (!pilha.isEmpty()) {
+                    System.out.println("Topo: " + pilha.peek());
+                } else {
+                    System.out.println("Pilha vazia.");
+                }
+                break;
+
+            case 4:
+                System.out.println("Pilha: " + pilha);
+                break;
+
+            case 5:
+                System.out.println("Saindo...");
+                break;
+
+            default:
+                System.out.println("Opcao invalida.");
+        }
+
+    } while (opcao != 5);
+}
+
+private static void executarExercicio05(Scanner scanner) {
+    Stack<Character> pilha = new Stack<>();
+
+    System.out.print("Digite uma palavra: ");
+    String palavra = scanner.nextLine();
+
+    for (char c : palavra.toCharArray()) {
+        pilha.push(c);
     }
 
+    String invertida = "";
 
-    private static void executarExercicio03(Scanner scanner) {
-      
+    while (!pilha.isEmpty()) {
+        invertida += pilha.pop();
     }
 
-
-    private static void executarExercicio04(Scanner scanner) {
-       
-    }
-
-    private static void executarExercicio05(Scanner scanner) {
-       
-    }
+    System.out.println("Palavra invertida: " + invertida);
+}
 
 
-    private static void executarExercicio06(Scanner scanner) {
-        
-    }
+private static void executarExercicio06(Scanner scanner) {
+    Stack<String> historico = new Stack<>();
+    int opcao;
 
-    
+    do {
+        System.out.println("\n=== Historico de Navegacao ===");
+        System.out.println("1 - Visitar pagina");
+        System.out.println("2 - Voltar pagina");
+        System.out.println("3 - Mostrar pagina atual");
+        System.out.println("4 - Exibir historico");
+        System.out.println("0 - Sair");
+
+        opcao = lerInteiro(scanner, "Escolha uma opcao: ");
+
+        switch (opcao) {
+            case 1:
+                System.out.print("Digite a pagina: ");
+                String pagina = scanner.nextLine();
+                historico.push(pagina);
+                break;
+
+            case 2:
+                if (!historico.isEmpty()) {
+                    System.out.println("Voltando de: " + historico.pop());
+                } else {
+                    System.out.println("Historico vazio.");
+                }
+                break;
+
+            case 3:
+                if (!historico.isEmpty()) {
+                    System.out.println("Pagina atual: " + historico.peek());
+                } else {
+                    System.out.println("Nenhuma pagina visitada.");
+                }
+                break;
+
+            case 4:
+                System.out.println("Historico: " + historico);
+                break;
+
+            case 0:
+                System.out.println("Saindo...");
+                break;
+
+            default:
+                System.out.println("Opcao invalida.");
+        }
+
+    } while (opcao != 0);
+}
 }
